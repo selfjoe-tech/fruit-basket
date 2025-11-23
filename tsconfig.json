@@ -1,0 +1,50 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    "src/app/components/smaller components/SignInWithGoogle.jsx",
+    "src/app/components/smaller components/ProductCard.jsx",
+    "src/app/(auth-page)/verify-email/verify.jsx",
+    "src/app/api/orders/mark-seen/route.hardened.ts",
+    "src/app/components/admin/(dashboard)/home/dashboard-cards/users-card.jsx",
+    "src/app/components/admin/(dashboard)/home/dashboard-cards/revenue-card.jsx",
+    "src/app/components/admin/(dashboard)/home/dashboard-cards/products-card.jsx",
+    "src/app/components/admin/(dashboard)/home/dashboard-cards/orders-card.jsx",
+    "src/app/(auth-page)/profile/ProfileDetails.jsx",
+    ".next/dev/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}
