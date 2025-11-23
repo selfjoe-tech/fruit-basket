@@ -256,7 +256,7 @@ export async function createUser(fullName, phone) {
 
   return {
     name: fullName,
-    phone: phoneNumber,
+    phone: phone,
   }
 
   

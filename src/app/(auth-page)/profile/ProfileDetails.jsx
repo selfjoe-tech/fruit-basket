@@ -6,6 +6,7 @@ import Image from "next/image";
 import { createUser } from "@/app/lib/auth"
 import { useStore } from "@/app/lib/ZustandManager";
 import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 export function ProfileDetails({
   backgroundImage = "/sunflower-field.jpg",
@@ -23,6 +24,9 @@ export function ProfileDetails({
   const [loading, setLoading] = useState(false);
   const [notice, setNotice] = useState(""); // success / info
   const [error, setError] = useState("");
+  const setUser = useStore((s) => s.setUser);
+  const router = useRouter();
+
 
   // basic client-side validation (username + email)
   const validate = () => {
@@ -42,12 +46,11 @@ export function ProfileDetails({
       try {
         
         const userObject = createUser(name, phone)
-        const setUser = useStore((s) => s.setUser);
 
 
     setUser(userObject)
     // createSession(phone)
-    redirect(`/welcome?name=${fullName}`)
+    router.push(`/welcome?name=${name}`)
       }
       catch (error) {
         console.error(error)
