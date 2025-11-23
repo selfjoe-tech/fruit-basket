@@ -53,6 +53,23 @@ export const MainShop = () => {
     typeof c === "string" ? c.trim().toLowerCase() : "all";
 
   // parse URL params whenever they change (keeps component in sync with navigation)
+
+  useEffect(() => {
+    const params = new URLSearchParams();
+    if (name) params.set("name", name);
+    if (category && category !== "all") params.set("category", category);
+    if (limit && limit !== DEFAULT_LIMIT) params.set("limit", String(limit));
+    if (page && page !== 1) params.set("page", String(page));
+
+    const newQs = params.toString();
+    const currentQs = searchParams?.toString() ?? "";
+
+    if (newQs === currentQs) return; // avoid unnecessary router.replace
+
+    const target = newQs ? `${pathname}?${newQs}` : pathname;
+    router.replace(target);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [name, category, limit, page]);
   useEffect(() => {
     const qs = searchParams?.toString() ?? "";
     if (!qs) {
@@ -92,22 +109,7 @@ export const MainShop = () => {
   }, [searchParams?.toString()]);
 
   // persist category, limit, page, name to URL (only if it differs)
-  useEffect(() => {
-    const params = new URLSearchParams();
-    if (name) params.set("name", name);
-    if (category && category !== "all") params.set("category", category);
-    if (limit && limit !== DEFAULT_LIMIT) params.set("limit", String(limit));
-    if (page && page !== 1) params.set("page", String(page));
-
-    const newQs = params.toString();
-    const currentQs = searchParams?.toString() ?? "";
-
-    if (newQs === currentQs) return; // avoid unnecessary router.replace
-
-    const target = newQs ? `${pathname}?${newQs}` : pathname;
-    router.replace(target);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [name, category, limit, page]);
+  
 
   // fetch products when page/category/limit/name change
   useEffect(() => {

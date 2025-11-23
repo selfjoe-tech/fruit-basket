@@ -25,15 +25,7 @@ export default function Header({ initialCart = [], favCount = 0 }) {
   const [cartOpen, setCartOpen] = useState(false); // mobile cart drawer
   const [desktopCartOpen, setDesktopCartOpen] = useState(false); // desktop side drawer
 
-  const [cartItems, setCartItems] = useState(
-    initialCart.length
-      ? initialCart
-      : [
-          { id: "oranges", name: "Fresh oranges", price: 3.99, weight: "1kg", image: "/products/oranges.jpg", quantity: 2 },
-          { id: "apples", name: "Organic apples", price: 4.5, weight: "1kg", image: "/products/apples.avif", quantity: 1 },
-          { id: "bananas", name: "Bananas", price: 2.99, weight: "1kg", image: "/products/bananas.jpg", quantity: 3 },
-        ]
-  );
+  const [cartItems, setCartItems] = useState();
 
   
 
